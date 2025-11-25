@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio </title>
+    <!-- Google Font Link for a clean, modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Tisha:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- 🎨 ADVANCED CSS STYLES ARE EMBEDDED HERE 🎨 -->
+    <style>
+        /*
+        =================================================
+        1. Global Styles and Relative Units
+        =================================================
+        */
+
+        :root {
+            /* Define a base font size for rem units */
+            font-size: 16px;
+            /* --- UPDATED COLOR PALETTE (Black, Baby Pink, Grey Text) --- */
+            --primary-color: Pink; /* Black: Header, Footer, Skill Cards, Buttons */
+            --secondary-color: BLACK; /* Baby Pink: Accent, Animations, Hovers */
+            --text-color: #444444; /* Dark Grey: Main body text (About section) */
+            --light-bg: #FAFAFA; /* Very Light Grey/White: Hero and Contact section backgrounds */
+            --light-text: #FFFFFF; /* White for text on dark backgrounds */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-color);
+            background-color:white;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Use rem for consistent padding and margin */
+        .content-section {
+            padding: 4rem 10vw;
+            min-height: 50vh;
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; }
+        h3 { font-size: 2rem; margin-bottom: 1.5rem; }
+        p { font-size: 1.1rem; }
+
+        /*
+        =================================================
+        2. Keyframe Animation
+        =================================================
+        */
+
+        /* Define the color-changing animation for "Full Stack Developer" text */
+        @keyframes color-change {
+            0% { color: #FFC0CB; }/*baby pink*/
+            25%{color:#D99bb2 }/* dusty pink*/
+            50%{color:#dcc6ff}/* pale lilac*/
+            75%  { color: #FFe6d6; /* pale peach */ }
+            100% { color: #ffc0cb; }/*back to baby pink*/
+        }
+
+        .animated-text {
+            color: var(--secondary-color);
+            animation: color-change 4s infinite alternate;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /*
+        =================================================
+        3. Header and Navigation (Flexbox)
+        =================================================
+        */
+
+        #header {
+            background-color: var(--primary-color);
+            color: var(--secondary-color); /* Light text on black background */
+            padding: 1.5rem 10vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 400;
+            padding: 0.5rem 0.25rem;
+            /* CSS Transition for smooth hover effect */
+            transition: color 0.3s ease, border-bottom 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color); /* Baby Pink hover */
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        /*
+        =================================================
+        4. Hero Section & Profile Pic (Flexbox)
+        =================================================
+        */
+
+        .hero-section {
+            background-color: var(--light-bg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            min-height: 70vh;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        /* Styling for the circular profile picture container */
+        .hero-image {
+            flex: 1;
+            width: 25rem; 
+            height: 25rem;
+            max-width: 25rem;
+            text-align: right;
+        }
+        
+        /* CSS for the actual profile image */
+        .profile-pic {
+            width: 100%; 
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover; 
+            border: 5px solid var(--primary-color); /* Black border */
+            display: block; 
+            transition: transform 0.3s ease;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.03); /* Subtle hover effect */
+        }
+        
+        /*
+        =================================================
+        5. Skills Section (CSS Grid)
+        =================================================
+        */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background-color: var(--primary-color); /* Black background */
+            color: var(--secondary-color); /* Baby Pink text */
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            background-color: #212121; /* Darker grey/off-black on hover */
+        }
+
+        .skill-level {
+            display: block;
+            font-size: 0.8em;
+            font-weight: 300;
+            margin-top: 0.5rem;
+        }
+
+        /*
+        =================================================
+        6. Projects Section (CSS Grid)
+        =================================================
+        */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .project-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            border-color: var(--secondary-color); /* Baby Pink border on hover */
+        }
+        
+        /* NEW CSS for Project Images */
+        .project-image-sm {
+            margin: 1rem auto;
+            width: 100%;
+            max-height: 10rem; 
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+        }
+
+
+        /*
+        =================================================
+        7. Contact and Footer
+        =================================================
+        */
+
+        .contact-section {
+            background-color: var(--light-bg);
+        }
+
+        .contact-form {
+            max-width: 35rem;
+            margin: 0 auto;
+            padding: 2rem;
+            border-radius: 8px;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color); /* Black button */
+            color: var(--light-text);
+            /* ... existing styles ... */
+        }
+
+        .btn-submit:hover {
+            background-color: #212121; /* Darker grey on hover */
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background-color: var(--primary-color); /* Black footer */
+            color: var(--secondary-color); /* Baby Pink text */
+            text-align: center;
+            padding: 1.5rem 10vw;
+            font-size: 0.9rem;
+        }
+
+        .back-to-top {
+            position:fixed;
+            bottom:2rem;
+            right:2rem;
+            background-color:var(--secondary-color) ;
+            color:var(--primary-color);
+            padding:0.75rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: background-color 0.3s ease,transform 0.3s ease;
+            z-index:9;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+
+
+        }
+
+        .back-to-top:hover {
+            background-color: #e3a9a9; /* Slightly darker pink on hover */
+            transform: scale(1.1);
+        }
+
+        /*
+        =================================================
+        8. Media Queries for Responsive Design [mobile-first]
+        =================================================
+        */
+
+        @media (min-width: 768px) {
+            /* ... existing styles ... */
+        }
+
+        @media (max-width: 767px) {
+            /* ... existing styles ... */
+            .hero-image {
+                order: -1; 
+                max-width: 60vw;
+                height: 60vw;
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1) Header Section: Black background, Baby Pink logo -->
+    <header id="header">
+        <div class="logo">My Portfolio</div>
+        <nav class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 2) Hero Section: Baby Pink animated text -->
+        <section id="hero" class="hero-section content-section">
+            <div class="hero-content">
+                <h1>Hi, I am</h1>
+                <h2 class="animated-text">Full Stack Web Developer</h2>
+                <p>Building modern web applications with Flexbox and Grid.</p>
+            </div>
+            
+            <!-- --- UPDATED HTML FOR PROFILE PICTURE --- -->
+            <div class="hero-image">
+                <!-- Using the requested file name "profile pic.jpg" -->
+                <img src="profile pic.jpg" alt="Tisha's Professional Profile Picture" class="profile-pic">
+            </div>
+            
+        </section>
+
+        <!-- 3) About Section: Grey text, name Tisha -->
+        <section id="about" class="content-section">
+            <h3>About Me</h3>
+            <!-- Text color inherits from --text-color: #444444 (Dark Grey) -->
+            <p>Hello! My name is *Tisha, and I am currently learning web development. This is my first portfolio website where I showcase my passion for creating **interactive and responsive web pages*. I am a student of Web Development Technology, pursuing my degree in the field. I am determined to grow as a developer and build modern projects that make a real impact.</p>
+        </section>
+
+        <!-- 4) Skills Section: Black cards, Baby Pink text -->
+        <section id="skills" class="content-section" style="background-color: var(--light-bg);">
+            <h3>My Skills</h3>
+            <div class="skills-grid">
+                <div class="skill-card">HTML<span class="skill-level">Expert</span></div>
+                <div class="skill-card">CSS (Flexbox & Grid)<span class="skill-level">Expert</span></div>
+                <div class="skill-card">JavaScript<span class="skill-level">Learning</span></div>
+                <div class="skill-card">React<span class="skill-level">Learning</span></div>
+            </div>
+        </section>
+
+        <!-- 5) Projects Section: Project images added -->
+        <section id="projects" class="content-section">
+            <h3>My Projects</h3>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h4>Project 1: Secure Investment Site</h4>
+                    <!-- Project 1 Image -->
+                    <img src="PROJECT1.jpg" alt="Image for Investment Site" class="project-image-sm">
+                    <p>A secure investment plan website.</p>
+                </div>
+                <div class="project-card">
+                    <h4>Project 2: Digital Marketing Portfolio</h4>
+                    <!-- Project 2 Image -->
+                    <img src="PROJECT2.jpg" alt="Image for Digital Marketing" class="project-image-sm">
+                    <p>A responsive digital marketing webpage.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6) Contact Section -->
+        <section id="contact" class="content-section contact-section">
+            <h3>Contact Me</h3>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" placeholder="Write your message" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Send</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- 7) Footer Section: Black background, Baby Pink text -->
+    <footer>
+        <p>&copy; 2025 Tisha. All rights reserved.</p>
+    </footer>
+
+    <!-- Back to Top Button: Baby Pink with Black Text -->
+    <a href="#header" class="back-to-top">↑</a>
+
+</body>
+</html>
